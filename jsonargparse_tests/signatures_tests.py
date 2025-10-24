@@ -610,10 +610,31 @@ class SignaturesTests(unittest.TestCase):
 
 
     def test_instantiate_classes(self):
-        class Class1:
-            def __init__(self, a1: Optional[int] = 1, a2: Optional[float] = 2.3):
-                self.a1 = a1
-                self.a2 = a2
+        def test_add_class_arguments(self):
+
+            class Class0:
+                def __init__(self,
+                             c0_a0: Optional[str] = '0'):
+                    pass
+
+            class Class1(Class0):
+                def __init__(self,
+                             c1_a1: str,
+                             c1_a2: Any = 2.0,
+                             c1_a3 = None,
+                             c1_a4: int = 4,
+                             c1_a5: str = '5'):
+                    """Class1 short description
+
+                    Args:
+                        c1_a3: c1_a3 description
+                    """
+                    super().__init__()
+                    self.c1_a1 = c1_a1
+
+                def __call__(self):
+                    return self.c1_a1
+            # ... and so on
 
         class Class2:
             def __init__(self, c1: Optional[Class1]):
