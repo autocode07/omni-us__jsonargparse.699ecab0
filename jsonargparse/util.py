@@ -338,10 +338,10 @@ class DirectedGraph:
         self.edges_dict = defaultdict(list)
 
     def add_edge(self, source, target):
+        self.edges_dict[self.nodes.index(source)].append(self.nodes.index(target))
         for node in [source, target]:
             if node not in self.nodes:
                 self.nodes.append(node)
-        self.edges_dict[self.nodes.index(source)].append(self.nodes.index(target))
 
     def get_topological_order(self):
         exploring = [False]*len(self.nodes)
