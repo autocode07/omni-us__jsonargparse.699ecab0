@@ -1304,14 +1304,7 @@ class ArgumentParser(_ActionsContainer, argparse.ArgumentParser):
         elif hasattr(action, '_check_type'):
             value = action._check_type(value, cfg=cfg)  # type: ignore
         elif action.type is not None:
-            try:
-                if action.nargs in {None, '?'} or action.nargs == 0:
-                    value = action.type(value)
-                elif value is not None:
-                    for k, v in enumerate(value):
-                        value[k] = action.type(v)
-            except (TypeError, ValueError) as ex:
-                raise TypeError('Parser key "'+str(key)+'": '+str(ex)) from ex
+            pass
         if isinstance(value, Namespace):
             value = namespace_to_dict(value)
         return value
