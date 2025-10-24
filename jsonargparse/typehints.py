@@ -88,7 +88,7 @@ not_subclass_types = set(k for k in registered_types.keys() if not isinstance(k,
 not_subclass_types = not_subclass_types.union(leaf_types).union(root_types)
 
 
-class ActionTypeHint(Action):
+class ActionTypeHint():
     """Action to parse a type hint."""
 
     def __init__(
