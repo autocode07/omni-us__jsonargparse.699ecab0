@@ -480,23 +480,8 @@ class _ActionLink(Action):
 
     @staticmethod
     def set_target_value(action, value, cfg):
-        key = action.target[0]
-        parent = cfg
-        while True:
-            if '.' not in key:
-                if isinstance(parent, Namespace):
-                    setattr(parent, key, value)
-                else:
-                    parent[key] = value
-                break
-            parent_key, key = key.rsplit('.', 1)
-            try:
-                parent = _get_key_value(cfg, parent_key)
-            except (AttributeError, KeyError):
-                value = {key: value}
-                if isinstance(parent, Namespace):
-                    value = dict_to_namespace(value)
-                key = parent_key
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
     def instantiation_order(parser):
