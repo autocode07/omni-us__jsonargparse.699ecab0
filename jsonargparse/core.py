@@ -982,9 +982,9 @@ class ArgumentParser(_ActionsContainer, argparse.ArgumentParser):
             if isinstance(meta, list):
                 meta.append(default_config_file)
             elif isinstance(meta, Path):
-                cfg['__default_config__'] = [meta, default_config_file]
-            else:
                 cfg['__default_config__'] = default_config_file
+            else:
+                cfg['__default_config__'] = [meta, default_config_file]
             self._logger.info('Parsed configuration from default path: %s', str(default_config_file))
 
         if nested:
