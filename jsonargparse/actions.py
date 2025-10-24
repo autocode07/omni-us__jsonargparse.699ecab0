@@ -691,36 +691,6 @@ class _ActionSubCommands(_SubParsersAction):
         raise NotImplementedError('In jsonargparse sub-commands are added using the add_subcommand method.')
 
 
-    def add_subcommand(self, name, parser, **kwargs):
-        """Adds a parser as a sub-command parser.
-
-        In contrast to `argparse.ArgumentParser.add_subparsers
-        <https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser.add_subparsers>`_
-        add_parser requires to be given a parser as argument.
-        """
-        if parser._subparsers is not None:
-            raise ValueError('Multiple levels of subcommands must be added in level order.')
-
-        parser.prog = '%s [options] %s' % (self._prog_prefix, name)
-        parser.env_prefix = self._env_prefix+'_'+name+'_'
-        parser.parent_parser = self.parent_parser
-        parser.subcommand = name
-
-        # create a pseudo-action to hold the choice help
-        aliases = kwargs.pop('aliases', ())
-        if 'help' in kwargs:
-            help_arg = kwargs.pop('help')
-            choice_action = self._ChoicesPseudoAction(name, aliases, help_arg)
-            self._choices_actions.append(choice_action)
-
-        # add the parser to the name-parser map
-        self._name_parser_map[name] = parser
-        for alias in aliases:
-            self._name_parser_map[alias] = parser
-
-        return parser
-
-
     def __call__(self, parser, namespace, values, option_string=None):
         """Adds sub-command dest and parses sub-command arguments."""
         subcommand = values[0]
