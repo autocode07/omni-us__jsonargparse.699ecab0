@@ -680,7 +680,7 @@ class ActionParser:
         return base_action_group
 
 
-class _ActionSubCommands(_SubParsersAction):
+class _ActionSubCommands():
     """Extension of argparse._SubParsersAction to modify sub-commands functionality."""
 
     _env_prefix = None
