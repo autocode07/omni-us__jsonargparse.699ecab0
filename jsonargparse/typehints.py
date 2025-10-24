@@ -523,18 +523,67 @@ def type_to_str(obj):
 
 def typehint_metavar(typehint):
     """Generates a metavar for some types."""
-    metavar = None
-    if typehint == bool:
-        metavar = '{true,false}'
-    elif is_optional(typehint, bool):
-        metavar = '{true,false,null}'
-    elif _issubclass(typehint, Enum):
-        enum = typehint
-        metavar = '{'+','.join(list(enum.__members__.keys()))+'}'
-    elif is_optional(typehint, Enum):
-        enum = typehint.__args__[0]
-        metavar = '{'+','.join(list(enum.__members__.keys())+['null'])+'}'
-    return metavar
+    if typehint is None:
+        return None
+    
+    # Handle basic types
+    if typehint == str:
+        return "STR"
+    elif typehint == int:
+        return "INT"
+    elif typehint == float:
+        return "FLOAT"
+    elif typehint == bool:
+        return "BOOL"
+    elif typehint == Any:
+        return "ANY"
+    elif typehint in {Type, type}:
+        return "CLASS"
+    
+    # Handle typing constructs
+    typehint_origin = getattr(typehint, '__origin__', None)
+    typehint_args = getattr(typehint, '__args__', ())
+    
+    # Handle Union types (including Optional)
+    if typehint_origin == Union:
+        non_none_args = [arg for arg in typehint_args if arg != NoneType]
+        if len(non_none_args) == 1 and NoneType in typehint_args:
+            # This is Optional[T]
+            return typehint_metavar(non_none_args[0])
+        else:
+            # This is Union[T1, T2, ...]
+            return "UNION"
+    
+    # Handle Literal
+    if typehint_origin == Literal:
+        return "LITERAL"
+    
+    # Handle generic types
+    if typehint_origin in {List, list, Iterable, Sequence, MutableSequence, abcIterable, abcSequence, abcMutableSequence}:
+        return "LIST"
+    elif typehint_origin in {Dict, dict, Mapping, MutableMapping, abcMapping, abcMutableMapping}:
+        return "DICT"
+    elif typehint_origin in {Tuple, tuple}:
+        return "TUPLE"
+    elif typehint_origin in {Set, set, frozenset, MutableSet, abcSet, abcMutableSet}:
+        return "SET"
+    elif typehint_origin in {Type, type}:
+        return "CLASS"
+    
+    # Handle Enum
+    if _issubclass(typehint, Enum):
+        return "ENUM"
+    
+    # Handle registered types
+    if typehint in registered_types:
+        return typehint.__name__.upper() if hasattr(typehint, '__name__') else "TYPE"
+    
+    # Handle class types
+    if inspect.isclass(typehint):
+        return typehint.__name__.upper() if hasattr(typehint, '__name__') else "CLASS"
+    
+    # Default fallback
+    return "VALUE"
 
 
 class LazyInitBaseClass:
